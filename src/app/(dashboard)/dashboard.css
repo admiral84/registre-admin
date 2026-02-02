@@ -1,0 +1,19 @@
+.dash-container {
+    height: 100vh;
+    width: 100vw; /* <-- corrected from 100wh */
+    display: flex;
+    flex-direction: row;
+    
+}
+
+.dash-left {
+    height: 100vh;
+    width: 80vw; /* <-- corrected */
+    
+}
+
+.dash-right {
+    height: 100vh;
+    width: 20vw; /* <-- corrected */
+   
+}
