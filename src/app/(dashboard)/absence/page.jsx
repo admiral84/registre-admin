@@ -1,9 +1,10 @@
-import React from 'react'
+// app/absence/page.jsx
 
-const Absence = () => {
-  return (
-    <div>page</div>
-  )
+import { getAbsentStudents } from "@/app/actions/absence";
+import Absence from "./Absence";
+
+export default async function Page() {
+  const eleves = await getAbsentStudents(); // ✅ server side
+
+  return <Absence initialEleves={eleves} />;
 }
-
-export default Absence;

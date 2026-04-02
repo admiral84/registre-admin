@@ -1,0 +1,31 @@
+.classMain{
+   
+    justify-content: center;
+    align-items: center;
+    padding-top: 40px;
+
+}
+.classCard{
+    height: 100px;
+    width: 100px;
+    border: solid #236ebe 3px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: orange;
+    
+    
+}
+.classes{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    
+}
+h1{
+    text-align: center;
+    color: #236ebe;
+}

@@ -1,48 +1,113 @@
-.navbar-container{
-    width: 100%;
-    height: 7vh;
-  
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-right: 5%;
-padding-left: 3%;
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f8;
+  color: #111;
+  direction: rtl;
+}
 
-.nav-right{
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between; /* logo left, user right */
+  align-items: center;
+  padding: 0 1.5rem;
+  background-color: #fff;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 60px;
+  z-index: 1000;
+}
 
+/* User section */
+.user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  position: relative; /* required for dropdown */
 }
-.search{
-    border-radius: 10px;
-    height: 30px;
-    width: 220px;
+
+/* Avatar circle */
+.avatar {
+  width: 40px;
+  height: 40px;
+  background: #74ebd5;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  user-select: none;
 }
-.nav-left{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap:40px;
+
+/* Username text */
+.user span {
+  font-size: 1rem;
+  color: #111;
+  white-space: nowrap;
 }
-.userLetter{
-    background-color: greenyellow;
-    height: 35px;
-    width: 35px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
+
+/* Dropdown menu */
+.dropdownMenu {
+  position: absolute;
+  top: 100%; /* just below the user div */
+  right: 0;  /* aligns to right for RTL */
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  width: 160px;
+  padding: 0.5rem 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
 }
-.userName{
-    font-weight: bold;
+
+/* Dropdown buttons */
+.dropdownMenu button {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background: none;
+  border: none;
+  text-align: right; /* align text for RTL */
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease;
 }
-.badge{
-    color: red;
-    font-weight: bold;
+
+.dropdownMenu button:hover {
+  background-color: #f5f5f5;
 }
-.bell{
-    color:red;
-   
+
+/* Login/Register buttons */
+.logg {
+  display: flex;
+  gap: 10px;
+}
+
+.logg button {
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: 1px solid #236ebe;
+  background: #236ebe;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.logg button:hover {
+  background: #1b54a0;
 }

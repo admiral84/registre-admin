@@ -1,9 +1,8 @@
-import React from 'react'
+import { getAllStudents } from "@/app/actions/eleve";
+import EleveClient from "./EleveClient";
 
-const Eleve = () => {
-  return (
-    <div></div>
-  )
+export default async function Page() {
+  const students = await getAllStudents();
+
+  return <EleveClient initialStudents={students} />;
 }
-
-export default Eleve;

@@ -1,40 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import menuItems from "./menuData";
 import "./menu.css";
-import Image from "next/image";
 
 export default function Menu() {
-  const pathname = usePathname();
-
   return (
-    <aside className="menu">
-        <div cn="logo"><Image src="/logo.png" width={100} height={100} alt="logo app"/></div>
-       <div className="themenu" >
-      {menuItems.map((section) => (
-        <div key={section.title} className="menu-section">
-          <p className="menu-title">{section.title}</p>
-
-          {section.items.map((item) => {
-            const Icon = item.icon;
-            const active = pathname === item.url;
-
-            return (
-              <Link
-                key={item.label}
-                href={item.url}
-                className={`menu-item ${active ? "active" : ""}`}
-              >
-                <Icon size={20} />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      ))}
+    <aside className="sidebar">
+      <div className="sidebar-logo">
+        📘 AbsenceScolaire
       </div>
+
+      <nav className="sidebar-menu">
+        <Link href="/" className="active">
+          🏠 الرئيسية
+        </Link>
+
+        <Link href="/eleve">
+          👨‍🎓 التلاميذ
+        </Link>
+
+        <Link href="/absence">
+          📅 الغيابات
+        </Link>
+
+        <Link href="/classe">
+          🏫 الأقسام
+        </Link>
+
+        <Link href="/sanctions">
+          ⚖️ العقوبات
+        </Link>
+
+        <Link href="/users">
+          👥 المستخدمين
+        </Link>
+
+        {/* Replaced second users with statistics */}
+        <Link href="/statistics">
+          📊 الإحصائيات
+        </Link>
+<Link href="/rapport">
+          📑         التقرير اليومي
+
+        </Link>
+      </nav>
     </aside>
   );
 }

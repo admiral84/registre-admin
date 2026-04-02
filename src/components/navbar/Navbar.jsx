@@ -1,25 +1,59 @@
-import React from 'react'
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { useSession, signOut } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import "./navbar.css";
-import { Bell } from 'lucide-react';
 
-const Navbar = () => {
+export default function Navbar() {
+  const { data: session, status } = useSession();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const router = useRouter();
+  const dropdownRef = useRef();
+
+  const toggleMenu = () => setMenuOpen(!menuOpen);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const userEmail = session?.user?.email || "";
+  const firstLetter = userEmail.charAt(0).toUpperCase();
+
   return (
-    <div className='navbar-container'>
-      <div className='nav-left'>
-        <div className='userLetter'>N</div>
-        <div className="userName">nasreddine jaouadi</div>
-        <div className='notification'>
-        <Bell size={22} className='bell' / >
-          <span className="badge">5</span>
-          </div>
-
-
+    <header className="topbar">
+      {/* Left side placeholder (e.g., logo) */}
+      <div className="logo">
+        <h2>Logo</h2>
       </div>
-      <div className='nav-right'>
-        <input type="text" className='search' placeholder='بحث ...'/>
-      </div>
-    </div>
-  )
+
+      {/* Right side user or login/register */}
+      {status === "authenticated" ? (
+        <div className="user" onClick={toggleMenu} ref={dropdownRef}>
+          <span className="avatar">{firstLetter}</span>
+          <span>{session?.user?.name || userEmail}</span>
+
+          {menuOpen && (
+            <div className="dropdownMenu">
+              <button onClick={() => signOut({ callbackUrl: "/login" })}>
+                تسجيل الخروج
+              </button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="logg">
+          <button onClick={() => router.push("/register")}>إنشاء حساب</button>
+          <button onClick={() => router.push("/login")}>تسجيل الدخول</button>
+        </div>
+      )}
+    </header>
+  );
 }
-
-export default Navbar

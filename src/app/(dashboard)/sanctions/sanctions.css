@@ -1,0 +1,81 @@
+.sanctions-container {
+  padding: 30px;
+  background-color: #f4f6f9;
+  min-height: 100vh;
+}
+
+.sanctions-container h1 {
+  margin-bottom: 20px;
+  color: #236ebe;
+}
+
+/* Form */
+.sanction-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.sanction-form input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.sanction-form button {
+  padding: 8px 15px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sanction-form button:hover {
+  background-color: #1e40af;
+}
+
+/* Table */
+.sanctions-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sanctions-table th,
+.sanctions-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.sanctions-table th {
+  background-color: #2563eb;
+  color: white;
+}
+
+.delete-btn {
+  padding: 6px 12px;
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background-color: #991b1b;
+}
+.sanctions-table tr:hover {
+  background-color: #f1f5f9;
+}
+.sanctions-container h1 {
+  font-size: 24px;
+  font-weight: bold;
+}

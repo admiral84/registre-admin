@@ -1,0 +1,107 @@
+/* Container */
+.users-container {
+  max-width: 100%;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Heading */
+.users-container h2 {
+  text-align: center;
+  color: #236ebe;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+/* Status texts */
+.status-text {
+  text-align: center;
+  color: #236ebe;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.status-text.error {
+  color: #eb3b5a;
+}
+
+/* Table */
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table thead {
+  background-color: #236ebe;
+  color: #fff;
+  text-align: left;
+}
+
+.users-table th,
+.users-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Hover effect */
+.users-table tbody tr:hover {
+  background-color: #f1f7ff;
+}
+
+/* Rounded corners on first and last th */
+.users-table th:first-child {
+  border-top-left-radius: 8px;
+}
+.users-table th:last-child {
+  border-top-right-radius: 8px;
+}
+
+/* Checkbox styling */
+.users-table input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #236ebe;
+}
+
+/* Decline button styling */
+.decline-btn {
+  background-color: #eb3b5a;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.decline-btn:hover {
+  background-color: #c92c48;
+}
+button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: red;
+  color: white;
+  border: none;
+}
+
+.approve-btn {
+  background: green;
+  color: white;
+  border: none;
+}
+.row-orange {
+  background-color: #ffe0b2;
+}
+
+.row-yellow {
+  background-color: #fff9c4;
+}

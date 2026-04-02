@@ -1,0 +1,107 @@
+.eleve-page {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-top: 20px;
+}
+
+ h1 {
+  font-size: 20px;
+  text-align: center;
+}
+
+/* Button */
+.add-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Search */
+.search {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+/* Table */
+.eleve-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.eleve-table th,
+.eleve-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: right;
+}
+
+.eleve-table th {
+  background: #236ebe;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.actions .edit:hover {
+  color: #2563eb;
+}
+
+.actions .delete:hover {
+  color: #dc2626;
+}
+
+/* Empty & loading */
+.empty {
+  text-align: center;
+  padding: 20px;
+  color: #6b7280;
+}
+
+.loading {
+  padding: 20px;
+}
+
+/* Rows for present/absent */
+.present-row {
+  background-color: #d1fae5; /* light green */
+}
+
+.absent-row {
+  background-color: #dc2626; /* crimson */
+  color: white;
+}
+
+.absent-row td,
+.absent-row button {
+  color: white;
+}

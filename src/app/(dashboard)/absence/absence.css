@@ -1,0 +1,57 @@
+.absence-page {
+  background: #fff;
+  padding-top: 40px;
+ 
+  border-radius: 8px;
+  padding-top: 30px;
+}
+
+.absence-page h1 {
+  margin-bottom: 15px;
+  color: #236ebe;
+  text-align: center;
+}
+
+.absence-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.absence-table th,
+.absence-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+  
+}
+.absence-table thead th{
+  background-color: #2563eb;
+  color: #fff;
+  text-align: center;
+}
+
+
+
+.empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 20px;
+}
+
+.absent-row {
+  background-color: #dc2626;
+  color: white;
+ 
+}
+.billet-icon {
+  cursor: pointer;
+  font-size: 20px;
+  transition: transform 0.2s;
+}
+
+.billet:hover {
+  color: #2563eb; /* bleu clair au hover */
+}
+.billet {
+    cursor: pointer;
+}

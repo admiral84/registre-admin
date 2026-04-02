@@ -1,17 +1,27 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
 
-// Your web app's Firebase configuration
+
+// Import the functions you need from the SDKs you need
+import { initializeApp,getApps } from "firebase/app";
+import { getFirestore } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
+
+
+// Firebase config using ENV variables
 const firebaseConfig = {
-  apiKey: "AIzaSyD9mK9T-N22Fnf1z37amLzSpvPSCnhcGsY",
-  authDomain: "myschool-4cab7.firebaseapp.com",
-  projectId: "myschool-4cab7",
-  storageBucket: "myschool-4cab7.firebasestorage.app",
-  messagingSenderId: "769411721391",
-  appId: "1:769411721391:web:9d0995a54a931aeb66cc5a"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+// Initialize Firebase safely
+const app = !getApps().length
+  ? initializeApp(firebaseConfig)
+  : getApps()[0];
+
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+export { auth, db };

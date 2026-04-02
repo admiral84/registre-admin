@@ -1,56 +1,128 @@
-.container {
-    height: 100vh;
-    width: 100vw;
-    background-color: greenyellow;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* Container centré */
+.loginContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #2563eb, #acb6e5);
+  font-family: 'Poppins', sans-serif;
 }
 
-.loginForm {
-    height: 50vh;
-    width: 50vw;
-    background-color: #fff;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.5);
+/* Card avec animation légère */
+.loginCard {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  transition: transform 0.3s ease;
 }
 
+.loginCard:hover {
+  transform: translateY(-5px);
+}
+
+/* Titres */
+.title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.subtitle {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  color: #666;
+}
+
+/* Error message */
+.errorMessage {
+  background-color: #ffe0e0;
+  color: #d8000c;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Form */
 .formContent {
-    display: flex;
-    flex-direction: column;
-    width: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .formGroup {
-    margin-bottom: 1rem;
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
 }
 
-.formGroup label {
-    margin-bottom: 0.5rem;
-    font-weight: bold;
+label {
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: #444;
 }
 
-.formGroup input {
-    padding: 0.5rem;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+input {
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border 0.2s ease;
 }
 
+input:focus {
+  border-color: #74ebd5;
+}
+
+/* Button */
 .submitButton {
-    padding: 0.5rem;
-    background-color: greenyellow;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .submitButton:hover {
-    background-color: #a2e13d;
+  background: #2578ec;
+  transform: translateY(-2px);
+}
+
+.submitButton:disabled {
+  background: #a0dcd8;
+  cursor: not-allowed;
+}
+
+/* Footer */
+.footerText {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .loginCard {
+    padding: 1.5rem;
+  }
+}
+.regi{
+  margin-top: 30;
+  text-decoration: underline;
+  cursor: pointer;
+  color: #2578ec;
+  font-weight: 600;
 }
